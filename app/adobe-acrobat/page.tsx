@@ -18,7 +18,7 @@ export default function AdobeAcrobat() {
         </Link>
 
         {/* Project Content */}
-        <GlitchTitle text="Adobe Acrobat" className="text-4xl font-normal mb-16" />
+        <GlitchTitle text="Adobe Acrobat • AI artifacts" className="text-4xl font-normal mb-16" />
 
         {/* Project Content */}
         <div className="space-y-16">
@@ -112,7 +112,7 @@ export default function AdobeAcrobat() {
             <h2 className="text-2xl font-normal">Learnings</h2>
             <ul className="text-lg leading-relaxed space-y-2 list-disc pl-6">
               <li>AI can be powerful, but also overwhelming and frustrating.</li>
-              <li>Don't expect people to write good prompts. <strong>Hand-hold them.</strong></li>
+              <li>Don&apos;t expect people to write good prompts. <strong>Hand-hold them.</strong></li>
               <li>Reading and learning are continuous. Get people in the flow.</li>
             </ul>
           </section>

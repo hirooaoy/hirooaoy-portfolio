@@ -3,13 +3,24 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { scrambleText, startGlitchAnimation } from "../lib/glitch-text";
+import ProjectComparisonThumbnail from "./components/project-comparison-thumbnail";
+
+type ProjectComparison = {
+  afterLabel?: string;
+  afterSrc: string;
+  alt: string;
+  beforeLabel?: string;
+  beforeSrc: string;
+};
 
 type Project = {
+  comparison?: ProjectComparison;
   id: number;
   title: string;
   description: string;
   image: string | null;
   video?: string;
+  href?: string;
 };
 
 const NAME_TEXT = "Hiroo Aoyama";
@@ -191,15 +202,27 @@ export default function Home() {
   };
 
   const dayProjects: Project[] = [
-    { id: 1, title: "Adobe Acrobat", description: "I crafted design principles around AI.", image: "/project-1.png", video: "/acrobat-video.mp4" },
-    { id: 2, title: "Zenni Opticals", description: "I built a process that got our app to #1 glasses app.", image: "/project-2.png", video: "/zenni-vto.mp4" },
-    { id: 3, title: "WhatsApp Payments", description: "I designed and launched payments in Brazil.", image: null, video: "/whatsapp-payments-video.mp4" },
-    { id: 4, title: "Instagram Live", description: "I designed and launched parts of creator monetization.", image: null, video: "/instagram-live-video.mp4" },
+    { id: 1, title: "Adobe Acrobat • AI artifacts", description: "I led designs to help people read better.", image: "/project-1.png", video: "/acrobat-video.mp4", href: "/adobe-acrobat" },
+    {
+      id: 2,
+      title: "Adobe Acrobat • Redesign",
+      description: "I also reimagined what Acrobat could look like.",
+      image: null,
+      href: "/adobe-acrobat-redesign",
+      comparison: {
+        beforeSrc: "/adobe-acrobat-redesign-old.png",
+        afterSrc: "/adobe-acrobat-redesign-new.png",
+        alt: "Adobe Acrobat redesign comparison",
+      },
+    },
+    { id: 3, title: "Zenni Opticals", description: "I built a process that got our app to #1 glasses app.", image: "/project-2.png", video: "/zenni-vto.mp4", href: "/zenni-opticals" },
+    { id: 4, title: "WhatsApp Payments", description: "I designed and launched payments in Brazil.", image: null, video: "/whatsapp-payments-video.mp4", href: "/whatsapp-payments" },
+    { id: 5, title: "Instagram Live", description: "I designed and launched parts of creator monetization.", image: null, video: "/instagram-live-video.mp4", href: "/instagram-live" },
   ];
 
   const nightProjects: Project[] = [
-    { id: 1, title: "Stampbook", description: "I put digital stamps around the world so people can collect while traveling.", image: null, video: "/stampbook-video.mp4" },
-    { id: 2, title: "Goodnight Journal", description: "I designed a simple journal with breathing exercise to reflect every night.", image: null, video: "/goodnight-journal-video.mp4" },
+    { id: 1, title: "Stampbook", description: "I put digital stamps around the world so people can collect while traveling.", image: "/stampbook-image.png", href: "/stampbook" },
+    { id: 2, title: "Goodnight Journal", description: "I designed a simple journal with breathing exercise to reflect every night.", image: null, video: "/goodnight-journal-video.mp4", href: "/goodnight-journal" },
   ];
 
   const photos = [
@@ -225,7 +248,7 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen transition-colors duration-700 ${isDarkMode ? 'bg-black text-white' : 'bg-white text-black'}`}>
-      <div className="max-w-[1200px] mx-auto px-8 md:px-16 pt-48 md:pt-80 pb-48 md:pb-64">
+      <div className="max-w-[1200px] mx-auto px-8 md:px-16 pt-44 md:pt-72 pb-48 md:pb-64">
         {/* Header */}
         <header className="mb-32 md:mb-48">
           <h1 className="text-2xl font-normal mb-16" aria-label={NAME_TEXT}>
@@ -297,63 +320,77 @@ export default function Home() {
                 className="flex flex-col gap-6 group"
               >
                 {/* Project Thumbnail */}
-                <a 
-                  href={`/${project.title.toLowerCase().replace(/\s+/g, '-')}`}
-                  onClick={handleProjectClick}
-                  className="w-full rounded-lg transition-all duration-700 overflow-hidden cursor-pointer block"
-                >
-                  <div 
-                    className={`w-full h-full ${isDarkMode ? 'bg-zinc-800 group-hover:opacity-90' : 'bg-[#EEEEEE] group-hover:opacity-70'} flex items-center justify-center`}
-                    style={{ aspectRatio: '1280/720' }}
+                {project.comparison ? (
+                  <ProjectComparisonThumbnail
+                    href={project.href ?? `/${project.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    onNavigate={handleProjectClick}
+                    isDarkMode={isDarkMode}
+                    beforeSrc={project.comparison.beforeSrc}
+                    afterSrc={project.comparison.afterSrc}
+                    alt={project.comparison.alt}
+                    beforeLabel={project.comparison.beforeLabel}
+                    afterLabel={project.comparison.afterLabel}
+                  />
+                ) : (
+                  <a 
+                    href={project.href ?? `/${project.title.toLowerCase().replace(/\s+/g, '-')}`}
+                    onClick={handleProjectClick}
+                    className="w-full rounded-lg transition-all duration-700 overflow-hidden cursor-pointer block"
                   >
-                    {project.video ? (
-                      project.title === "Goodnight Journal" || project.title === "Zenni Opticals" || project.title === "Instagram Live" || project.title === "Stampbook" || project.title === "WhatsApp Payments" ? (
-                        // Portrait video for Goodnight Journal, Zenni Opticals, Instagram Live, Stampbook, and WhatsApp Payments
-                        <div className="flex items-center justify-center transition-transform duration-500 group-hover:scale-105" style={{ width: '100%', height: '100%' }}>
-                          <div className="rounded-[15px] md:rounded-[20px] overflow-hidden" style={{ maxHeight: '75%', height: '100%' }}>
+                    <div 
+                      className={`w-full h-full ${isDarkMode ? 'bg-zinc-800 group-hover:opacity-90' : 'bg-[#EEEEEE] group-hover:opacity-70'} flex items-center justify-center`}
+                      style={{ aspectRatio: '1280/720' }}
+                    >
+                      {project.video ? (
+                        project.title === "Goodnight Journal" || project.title === "Zenni Opticals" || project.title === "Instagram Live" || project.title === "WhatsApp Payments" ? (
+                          // Portrait video for Goodnight Journal, Zenni Opticals, Instagram Live, and WhatsApp Payments
+                          <div className="flex items-center justify-center transition-transform duration-500 group-hover:scale-105" style={{ width: '100%', height: '100%' }}>
+                            <div className="rounded-[15px] md:rounded-[20px] overflow-hidden" style={{ maxHeight: '75%', height: '100%' }}>
+                              <video 
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                                key={project.video}
+                                className="h-full w-auto object-contain"
+                                style={{ maxHeight: '100%', display: 'block' }}
+                              >
+                                <source src={project.video} type="video/mp4" />
+                              </video>
+                            </div>
+                          </div>
+                        ) : (
+                          // Regular rounded rectangle for other videos
+                          <div className="rounded-[15px] md:rounded-[20px] overflow-hidden" style={{ width: '80%', height: '80%' }}>
                             <video 
                               autoPlay
                               muted
                               loop
                               playsInline
                               key={project.video}
-                              className="h-full w-auto object-contain"
-                              style={{ maxHeight: '100%', display: 'block' }}
+                              className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                              style={{ transform: 'scale(1.01)', marginBottom: '-1px' }}
                             >
                               <source src={project.video} type="video/mp4" />
                             </video>
                           </div>
-                        </div>
-                      ) : (
-                        // Regular rounded rectangle for other videos
+                        )
+                      ) : project.image ? (
                         <div className="rounded-[15px] md:rounded-[20px] overflow-hidden" style={{ width: '80%', height: '80%' }}>
-                          <video 
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            key={project.video}
+                          <Image 
+                            src={project.image}
+                            alt={project.title}
+                            width={1280}
+                            height={720}
+                            quality={100}
+                            sizes="(min-width: 1200px) 960px, 80vw"
                             className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                            style={{ transform: 'scale(1.01)', marginBottom: '-1px' }}
-                          >
-                            <source src={project.video} type="video/mp4" />
-                          </video>
+                          />
                         </div>
-                      )
-                    ) : project.image ? (
-                      <div className="rounded-[15px] md:rounded-[20px] overflow-hidden" style={{ width: '80%', height: '80%' }}>
-                        <Image 
-                          src={project.image}
-                          alt={project.title}
-                          width={1280}
-                          height={720}
-                          className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                          style={{ transform: 'scale(1.02)' }}
-                        />
-                      </div>
-                    ) : null}
-                  </div>
-                </a>
+                      ) : null}
+                    </div>
+                  </a>
+                )}
                 
                 {/* Project Info */}
                 <div>
