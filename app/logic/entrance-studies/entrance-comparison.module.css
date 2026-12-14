@@ -1,0 +1,52 @@
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.option {
+  overflow: clip;
+  border: 1px solid #e0d9cc;
+  border-radius: 0.75rem;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+}
+
+.caption h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.caption p {
+  margin-block-start: 0.2rem;
+  color: #595349;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  height: clamp(21rem, 34vw, 28rem);
+  border: 0;
+  border-block: 1px solid #e0d9cc;
+  background: var(--portfolio-paper);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.45rem 1rem;
+}
+
+@media (max-width: 760px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

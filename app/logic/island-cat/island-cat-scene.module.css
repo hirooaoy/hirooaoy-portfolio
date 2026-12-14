@@ -1,0 +1,129 @@
+.artwork {
+  position: relative;
+  width: min(100%, 43rem);
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.patch {
+  position: absolute;
+  left: 73.6%;
+  top: 43.3%;
+  width: 9.7%;
+  height: 15.4%;
+  overflow: hidden;
+  visibility: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.patch[data-show="true"] { visibility: visible; }
+
+.patch img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(100% / 0.097);
+  max-width: none;
+  height: auto;
+  transform: translate(-73.6%, -43.3%);
+}
+
+.overlay,
+.windowOverlay,
+.documentOverlay {
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.overlay, .documentOverlay { position: absolute; }
+.documentOverlay { z-index: 1; }
+.windowOverlay { position: fixed; z-index: 1; }
+
+.cat {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 50% 100%;
+}
+
+.cat[data-active="false"] {
+  visibility: hidden;
+}
+
+.cat::before {
+  position: absolute;
+  left: 18%;
+  width: 82%;
+  bottom: -7%;
+  height: 14%;
+  background: #33261e;
+  border-radius: 50%;
+  opacity: calc(var(--ground-shadow, 0) * (0.24 - var(--air, 0) * 0.12));
+  filter: blur(3px);
+  transform: translateY(var(--air-offset, 0px)) scaleX(calc(1 + var(--air, 0) * 0.24));
+  content: "";
+}
+
+.cat svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transform-origin: 60% 100%;
+  transform: rotate(var(--cat-angle, 0deg));
+}
+
+.cat[data-native-cat] {
+  transform-origin: 0 0;
+}
+
+.cat[data-native-cat]::before {
+  left: 9%;
+  transform: translate(var(--shadow-x, 0px), var(--shadow-y, 0px))
+    rotate(var(--shadow-turn, 0deg)) scaleX(calc(1 + var(--air, 0) * 0.24));
+}
+
+.cat[data-native-cat] svg {
+  transform: none;
+}
+
+.nativeCatVisual {
+  position: relative;
+  isolation: isolate;
+}
+
+.nativeCatVisual .paintedCat {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  opacity: calc(1 - var(--cat-walking-opacity, 0));
+}
+
+.walkingCat {
+  opacity: var(--cat-walking-opacity, 0);
+  mix-blend-mode: plus-lighter;
+}
+
+.cat[data-parked="true"]:not([data-native-cat]) svg {
+  animation: resting 3.7s 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes resting {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.025); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay, .windowOverlay, .documentOverlay { display: none; }
+  .patch[data-show="true"] { visibility: hidden; }
+}

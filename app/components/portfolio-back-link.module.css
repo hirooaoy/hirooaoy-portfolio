@@ -1,0 +1,98 @@
+.link {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.chevron {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+
+.link:focus-visible {
+  outline: 1px solid var(--portfolio-ink);
+  outline-offset: 2px;
+}
+
+.link[data-back-variant] {
+  border-radius: var(--frame-radius, 50%);
+}
+
+.link[data-back-variant]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0.24rem;
+  border: 1px solid var(--frame-border, transparent);
+  border-radius: inherit;
+  background: var(--frame-fill, transparent);
+  transform: var(--frame-transform, none);
+  transition: background-color 160ms ease, border-color 160ms ease;
+  content: "";
+}
+
+.link[data-back-variant]:is(:hover, :focus-visible)::before {
+  background-color: var(--frame-hover-fill, var(--frame-fill, transparent));
+  border-color: var(--frame-hover-border, var(--frame-border, transparent));
+}
+
+.link[data-back-variant] .chevron {
+  margin-inline-start: 0.17rem;
+}
+
+.link[data-back-variant="outline"] {
+  --frame-border: #493f34;
+  --frame-hover-fill: #eae2cf;
+}
+
+.link[data-back-variant="soft"] {
+  --frame-fill: #e9e0cd;
+  --frame-hover-fill: #ded3be;
+}
+
+.link[data-back-variant="solid"] {
+  --frame-fill: var(--portfolio-ink);
+  --frame-hover-fill: #423a30;
+  color: var(--portfolio-paper);
+}
+
+.link[data-back-variant="sketch"] {
+  --frame-radius: 46% 54% 49% 51% / 52% 47% 53% 48%;
+  --frame-border: #312921;
+  --frame-transform: rotate(-17deg) scaleX(1.06);
+  --frame-hover-fill: #eee5d1;
+}
+
+.link[data-back-variant="sketch"]::before {
+  border-inline-start-width: 2px;
+}
+
+.link[data-back-variant="tile"] {
+  --frame-radius: 0.65rem;
+  --frame-border: #b1a798;
+  --frame-hover-fill: #eee5d1;
+  --frame-hover-border: #7e7364;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .link[data-animate-in="true"]:not(:focus-visible) .chevron,
+  .link[data-animate-in="true"][data-back-variant]:not(:focus-visible)::before {
+    animation: fadeInChevron 420ms ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link[data-back-variant]::before {
+    transition: none;
+  }
+}
+
+@keyframes fadeInChevron {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

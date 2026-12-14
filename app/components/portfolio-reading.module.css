@@ -1,0 +1,5 @@
+.reading {
+  --portfolio-reading-heading-size: 1.125em;
+  --portfolio-reading-line-height: 1.6;
+  font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
+}

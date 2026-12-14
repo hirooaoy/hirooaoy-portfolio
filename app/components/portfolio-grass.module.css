@@ -1,0 +1,78 @@
+.grass {
+  position: relative;
+  inline-size: min(16rem, 56vw, 62svh);
+}
+
+.original {
+  inline-size: min(18.5rem, 62vw, 62svh);
+}
+
+.grass img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  filter: var(--grass-shadow, none);
+}
+
+.drift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.grass[data-shade-ready] .drift {
+  visibility: visible;
+}
+
+.grass[data-shade-ready] img {
+  opacity: 0;
+}
+
+.interact {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  visibility: hidden;
+}
+
+.grass[data-shade-ready] .interact {
+  visibility: visible;
+}
+
+.interact:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interact {
+    display: none;
+  }
+}
+
+.grass:has(.catShadow) {
+  isolation: isolate;
+}
+
+.catShadow {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.filter {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}

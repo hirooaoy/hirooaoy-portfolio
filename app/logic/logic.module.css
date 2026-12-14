@@ -1,0 +1,101 @@
+.page {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+}
+
+.navigation {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: max(0.75rem, env(safe-area-inset-top));
+  inset-inline-start: max(0.75rem, env(safe-area-inset-left));
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  padding-block-end: clamp(4rem, 9svh, 6rem);
+}
+
+.illustration {
+  --illustration-inset: max(4rem, calc(env(safe-area-inset-top) + 3.25rem), env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: calc(100% - 2.5rem);
+  /* Fit the 3:2 illustration and its caption between the top and bottom insets. */
+  max-inline-size: max(10rem, calc((100svh - 2 * var(--illustration-inset)) * 1.5));
+  min-height: 100svh;
+  padding-block: var(--illustration-inset);
+}
+
+.illustration > div {
+  /* The artwork has extra transparent space below the caption. */
+  translate: 0 2%;
+}
+
+.editorial {
+  display: contents;
+}
+
+.editorial > section {
+  --reading-inset: 1.25rem;
+  /* Leave room for the full-size diagonal silhouette as it turns against the edge. */
+  --cat-clearance: calc(min(100vw - 2.5rem, 43rem) * 0.1 + 2px);
+  justify-self: start;
+  margin-inline-start: var(--reading-inset);
+  width: calc(100% - var(--reading-inset) - max(var(--reading-inset), var(--cat-clearance)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: pageFadeIn 450ms ease-out backwards;
+  }
+
+  .page:is([data-pencil-entrance], [data-illustration-fade]) {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .illustration [data-artwork-picture] {
+    animation: pageFadeIn 1200ms ease-out both;
+  }
+
+  .illustration[data-artwork-ready="false"] [data-artwork-picture] {
+    animation-play-state: paused;
+  }
+
+  .page[data-pencil-entrance] .navigation {
+    animation: pageFadeIn 450ms ease-out var(--back-delay) both;
+  }
+
+  .page[data-pencil-entrance]:has([data-ink-ready="false"]) .navigation {
+    animation-play-state: paused;
+  }
+
+  .page[data-pencil-entrance] .navigation:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 640px) {
+  .illustration {
+    width: min(73%, 67rem);
+  }
+
+  .editorial > section {
+    --cat-clearance: calc(min(73vw, 43rem) * 0.1 + 2px);
+  }
+}
+
+@media (min-width: 800px) {
+  .editorial > section {
+    --reading-inset: max(4.25%, calc((100% - 96rem) / 2));
+  }
+}

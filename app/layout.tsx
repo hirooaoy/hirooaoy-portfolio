@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { PortfolioReturnTransition } from "./components/portfolio-return-transition";
+import { PortfolioTapCursor } from "./components/tap-cursor/tap-cursor";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,13 +14,15 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const portfolioTitle = "Hiroo Portfolio";
+
 export const metadata: Metadata = {
-  title: "Hiroo Aoyama - Product Designer",
+  title: portfolioTitle,
   description: "Product Designer crafting AI design principles, mobile experiences, and personal projects. Previously at Adobe, Meta (WhatsApp, Instagram), and Zenni Optical.",
   keywords: ["Product Designer", "UX Designer", "AI Design", "Mobile Design", "Portfolio", "Hiroo Aoyama"],
   authors: [{ name: "Hiroo Aoyama" }],
   openGraph: {
-    title: "Hiroo Aoyama - Product Designer",
+    title: portfolioTitle,
     description: "Product Designer crafting AI design principles, mobile experiences, and personal projects.",
     url: "https://hiroo-aoyama.com",
     siteName: "Hiroo Aoyama Portfolio",
@@ -27,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hiroo Aoyama - Product Designer",
+    title: portfolioTitle,
     description: "Product Designer crafting AI design principles, mobile experiences, and personal projects.",
   },
   robots: {
@@ -60,7 +64,8 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <PortfolioReturnTransition>{children}</PortfolioReturnTransition>
+        <PortfolioTapCursor />
       </body>
     </html>
   );

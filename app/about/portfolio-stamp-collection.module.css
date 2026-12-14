@@ -1,0 +1,317 @@
+.collection {
+  container-type: inline-size;
+}
+
+.pieces {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(0.4rem, 3cqi, 0.85rem);
+  padding: 0.65rem 0.55rem;
+}
+
+.piece {
+  --ink: #894631;
+  --seal: 23% 24% 21% 22% / 24% 22% 22% 24%;
+  position: relative;
+  grid-column: span 2;
+  container-type: inline-size;
+  min-inline-size: 0;
+  color: var(--ink);
+}
+
+.piece:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.piece[data-stamp="osaka"] {
+  --tilt: -7deg;
+}
+
+.piece[data-stamp="shanghai"] {
+  --ink: #3a516d;
+  --seal: 48% 52% 9% 8% / 45% 46% 8% 9%;
+  --tilt: 5deg;
+}
+
+.piece[data-stamp="atlanta"] {
+  --ink: #785323;
+  --seal: 13% 15% 26% 29% / 16% 15% 24% 28%;
+  --tilt: -4deg;
+}
+
+.piece[data-stamp="san-francisco"] {
+  --ink: #365e53;
+  --seal: 49% 51% 47% 50% / 51% 49% 50% 48%;
+  --tilt: 4deg;
+}
+
+.piece[data-stamp="london"] {
+  --ink: #69415d;
+  --seal: 17% 12% 16% 11% / 14% 16% 11% 15%;
+  --tilt: -5deg;
+}
+
+.print {
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.14rem;
+  text-align: center;
+}
+
+.city {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: clamp(0.48rem, 11.1cqi, 0.92rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.piece[data-stamp="san-francisco"] .city {
+  font-size: clamp(0.41rem, 8.55cqi, 0.72rem);
+}
+
+.region {
+  font-size: clamp(0.34rem, 6.15cqi, 0.59rem);
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.inkArt {
+  inline-size: 71%;
+  block-size: 37cqi;
+  background: currentColor;
+  mask-position: center bottom;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.collection:is([data-stamps="postage"], [data-stamps="glassine"]) .piece {
+  rotate: var(--tilt);
+  filter: drop-shadow(0 1px 1px #4c352d40) drop-shadow(0 3px 3px #51362224);
+}
+
+.collection:is([data-stamps="postage"], [data-stamps="glassine"]) .piece[data-stamp="osaka"] {
+  --ink: #3b4b63;
+}
+
+.collection:is([data-stamps="postage"], [data-stamps="glassine"]) .piece[data-stamp="shanghai"] {
+  --ink: #94442e;
+}
+
+.collection:is([data-stamps="postage"], [data-stamps="glassine"]) .paper {
+  --perforation: radial-gradient(circle, transparent 2px, #000 2.45px);
+  padding: clamp(4px, 5.4cqi, 7px);
+  background: linear-gradient(155deg, #fff8e6, #ead9b6);
+  mask:
+    var(--perforation) 0 -4px / 8px 8px repeat-x,
+    var(--perforation) 0 calc(100% + 4px) / 8px 8px repeat-x,
+    var(--perforation) -4px 0 / 8px 8px repeat-y,
+    var(--perforation) calc(100% + 4px) 0 / 8px 8px repeat-y,
+    linear-gradient(#000 0 0) center / calc(100% - 8px) calc(100% - 8px) no-repeat;
+}
+
+.collection:is([data-stamps="postage"], [data-stamps="glassine"]) .print {
+  overflow: hidden;
+  gap: 0.12rem;
+  padding-block-end: 0.2rem;
+  border: 1px solid color-mix(in srgb, currentColor 76%, #fcf2db);
+  background: #f9edd0;
+}
+
+.engraving {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+  border-block-end: 1px solid #80684d58;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+
+.collection:is([data-stamps="postage"], [data-stamps="glassine"]) .city {
+  font-family: Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.collection[data-stamps="souvenir-sheet"] .pieces {
+  --sheet-hole: radial-gradient(circle, #b9aa8a 0.65px, transparent 1px);
+  gap: 0;
+  padding: clamp(0.55rem, 4.75cqi, 1.25rem);
+  border: 1px solid #d8c7a4;
+  outline: 1px solid #a44c3b78;
+  outline-offset: -5px;
+  background:
+    repeating-linear-gradient(130deg, #a64f483d 0 5px, transparent 5px 10px, #46647e42 10px 15px, transparent 15px 20px) top / 100% 4px no-repeat,
+    linear-gradient(135deg, #fff9ea, #efe2c6);
+  box-shadow: 1px 4px 10px #59432a24, 0 1px 1px #6a4e3a2e;
+  rotate: -3deg;
+}
+
+.collection[data-stamps="souvenir-sheet"] .piece {
+  padding: 0.45rem;
+  background:
+    var(--sheet-hole) 0 0 / 5px 2px repeat-x,
+    var(--sheet-hole) 0 100% / 5px 2px repeat-x,
+    var(--sheet-hole) 0 0 / 2px 5px repeat-y,
+    var(--sheet-hole) 100% 0 / 2px 5px repeat-y,
+    #fff7e2;
+}
+
+.collection[data-stamps="souvenir-sheet"] .print {
+  min-block-size: 72cqi;
+  padding-block: 0.1rem;
+  border: 1px solid color-mix(in srgb, currentColor 50%, #fff8e4);
+  background: color-mix(in srgb, currentColor 5%, #fff7e4);
+}
+
+.collection[data-stamps="souvenir-sheet"] .city {
+  font-size: clamp(0.44rem, 11cqi, 0.8rem);
+}
+
+.collection[data-stamps="souvenir-sheet"] .piece[data-stamp="san-francisco"] .city {
+  font-size: clamp(0.39rem, 8.3cqi, 0.68rem);
+}
+
+.collection[data-stamps="die-cut"] .piece {
+  rotate: var(--tilt);
+}
+
+.collection[data-stamps="die-cut"] .paper {
+  display: grid;
+  aspect-ratio: 1;
+  padding: 4.5cqi;
+  border: 1px solid #e6dcc1;
+  border-radius: var(--seal);
+  background: #fffaf0;
+  box-shadow: 0 1px 1px #775e463a, 0 3px 6px #67524027;
+}
+
+.collection[data-stamps="die-cut"] .print {
+  border: 1.5px solid currentColor;
+  border-radius: var(--seal);
+  background: color-mix(in srgb, currentColor 9%, #fff8e2);
+}
+
+.collection[data-stamps="glassine"] .pieces {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  min-block-size: 57cqi;
+  padding-inline: 4.75cqi;
+  padding-block-end: 12cqi;
+}
+
+.sleeve {
+  position: absolute;
+  inset: auto 1% 0;
+  inline-size: 98%;
+  block-size: auto;
+  rotate: -4deg;
+}
+
+.collection[data-stamps="glassine"] .piece {
+  flex: 1 1 0;
+}
+
+.collection[data-stamps="glassine"] .piece:nth-child(odd) {
+  translate: 0 12%;
+}
+
+.collection[data-stamps="glassine"] .piece:nth-child(even) {
+  translate: 0 -16%;
+}
+
+.collection[data-stamps="glassine"] .piece:nth-child(3) {
+  z-index: 1;
+}
+
+.collection[data-stamps="glassine"] .paper {
+  padding: clamp(3px, 5.2cqi, 4px);
+}
+
+.collection[data-stamps="glassine"] .city {
+  font-size: clamp(0.39rem, 10.4cqi, 0.78rem);
+}
+
+.collection[data-stamps="glassine"] .piece[data-stamp="san-francisco"] .city {
+  font-size: clamp(0.35rem, 8.1cqi, 0.62rem);
+}
+
+.collection[data-stamps="glassine"] .region {
+  font-size: clamp(0.28rem, 6.3cqi, 0.46rem);
+}
+
+.collection[data-wooden] .piece {
+  rotate: var(--tilt);
+}
+
+.collection[data-wooden] .paper {
+  display: grid;
+  aspect-ratio: var(--wood-aspect, 1);
+  padding: var(--wood-inset, 11% 13% 16%);
+  background: var(--wood-top, url("/journey-collectibles/maple-stamp.webp")) center / contain no-repeat;
+}
+
+.collection[data-wooden] .print {
+  border: 1px solid color-mix(in srgb, currentColor 75%, transparent);
+  border-radius: var(--wood-imprint, var(--seal));
+  color: var(--wood-ink, var(--ink));
+  mix-blend-mode: var(--wood-blend, multiply);
+}
+
+.collection[data-wooden] .inkArt {
+  block-size: 31cqi;
+}
+
+.collection[data-wooden] .city {
+  font-size: clamp(0.43rem, 9cqi, 0.76rem);
+}
+
+.collection[data-wooden] .piece[data-stamp="san-francisco"] .city {
+  font-size: clamp(0.37rem, 7.25cqi, 0.64rem);
+}
+
+.collection[data-wooden] .region {
+  font-size: clamp(0.32rem, 5.25cqi, 0.52rem);
+}
+
+.collection[data-stamps="round-beech"] {
+  --wood-top: url("/journey-collectibles/wood/round-beech.webp");
+  --wood-inset: 13% 15% 18%;
+  --wood-imprint: 50%;
+}
+
+.collection[data-stamps="cherry-wood"] {
+  --wood-top: url("/journey-collectibles/wood/cherry-wood.webp");
+  --wood-aspect: 4 / 5;
+  --wood-inset: 11% 15% 17%;
+  --wood-ink: #562d26;
+}
+
+.collection[data-stamps="hex-oak"] {
+  --wood-top: url("/journey-collectibles/wood/hex-oak.webp");
+  --wood-inset: 16% 17% 20%;
+  --wood-ink: #3c4733;
+}
+
+.collection[data-stamps="walnut"] {
+  --wood-top: url("/journey-collectibles/wood/walnut.webp");
+  --wood-inset: 13% 14% 17%;
+  --wood-ink: #ecd8b6;
+  --wood-blend: normal;
+}
+
+.collection[data-stamps="birch-label"] {
+  --wood-top: url("/journey-collectibles/wood/birch-label.webp");
+  --wood-inset: 16% 17% 19%;
+  --wood-imprint: 0.2rem;
+}

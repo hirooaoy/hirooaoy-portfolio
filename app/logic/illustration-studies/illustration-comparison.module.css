@@ -1,0 +1,20 @@
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+}
+
+.stage {
+  padding: 0.75rem 0.75rem 0.25rem;
+  background: var(--portfolio-paper);
+}
+
+.timing {
+  font-variant-numeric: tabular-nums;
+}
+
+.stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}

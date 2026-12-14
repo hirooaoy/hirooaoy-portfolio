@@ -3,6 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --portfolio-paper: #f8f3e3;
+  --portfolio-ink: #000;
 }
 
 @theme inline {

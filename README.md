@@ -4,17 +4,17 @@ Personal portfolio site built with Next.js App Router.
 
 ## Getting Started
 
-Run the local dev server:
+Run the local preview if it is not already running:
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://127.0.0.1:3001/` in your browser on the same computer. The preview reloads as you edit files.
 
 ## Key Routes
 
-- `/` home page with day and night project sections
+- `/` portfolio home page
 - `/adobe-acrobat` Adobe Acrobat AI artifacts case study
 - `/adobe-acrobat-redesign` Adobe Acrobat redesign case study
 - `/zenni-opticals`

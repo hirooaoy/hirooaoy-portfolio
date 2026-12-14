@@ -1,0 +1,393 @@
+@property --portfolio-underline-flow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.profile {
+  --portrait-shown: 0;
+  position: relative;
+  display: inline-block;
+}
+
+.profileLetter {
+  position: relative;
+  display: inline-block;
+}
+
+a.profile {
+  cursor: pointer;
+}
+
+a.profile::before {
+  position: absolute;
+  inset: -0.25em -0.45em;
+  content: "";
+}
+
+a.profile:focus-visible {
+  --portrait-shown: 1;
+  border-radius: 0.12em;
+  outline: 1px solid currentColor;
+  outline-offset: 0.12em;
+}
+
+.sentenceRemainder,
+.sentenceRemainder > :not(.word),
+.profile:has(+ .sentenceRemainder) {
+  transition: opacity var(--headline-opacity-timing, 440ms ease-in-out);
+}
+
+:not([data-headline-selecting], :has(> .sentenceRemainder > .word[data-hovered])) > a.profile:focus-visible + .sentenceRemainder {
+  --headline-opacity-timing: 220ms ease;
+  opacity: 0.6;
+}
+
+.profile:not([data-profile-variant]) .profileLetter {
+  opacity: calc(1 - var(--portrait-shown));
+  transform: scaleX(calc(1 - 0.45 * var(--portrait-shown)));
+  transition: opacity 140ms ease, transform 250ms cubic-bezier(0.22, 0.65, 0.3, 1);
+}
+
+.portrait {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: -0.16em;
+  width: 0.94em;
+  height: 0.94em;
+  max-width: none;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: var(--portrait-shown);
+  pointer-events: none;
+  transform: translateY(-50%) scale(calc(0.65 + 0.35 * var(--portrait-shown)));
+  transition:
+    opacity var(--portrait-fade, 190ms) ease,
+    transform var(--portrait-duration, 300ms) var(--portrait-ease, cubic-bezier(0.22, 0.65, 0.3, 1)),
+    clip-path var(--portrait-duration, 300ms) ease-out;
+}
+
+.profile[data-profile-variant] .portrait {
+  --portrait-diameter: calc(var(--portrait-size) * 0.88);
+  inset-inline: 50% auto;
+  width: var(--portrait-diameter);
+  height: var(--portrait-diameter);
+  transform:
+    translate(calc(-50% + var(--portrait-shown) * var(--portrait-x)), calc(-50% + var(--portrait-shown) * var(--portrait-y)))
+    rotate(calc(var(--portrait-shown) * var(--portrait-tilt)))
+    scale(calc(0.65 + 0.35 * var(--portrait-shown)));
+}
+
+.profile[data-profile-variant="lift"] {
+  --portrait-size: 1.55em;
+  --portrait-x: -0.7em;
+  --portrait-y: -1.43em;
+  --portrait-tilt: -9deg;
+}
+
+.profile[data-profile-variant="cameo"] {
+  --portrait-size: 1.94em;
+  --portrait-x: -1.2em;
+  --portrait-y: -1.42em;
+  --portrait-tilt: -18deg;
+  --portrait-duration: 380ms;
+}
+
+.profile[data-profile-variant="cameo"] .portrait {
+  box-shadow: 0 0 0 2px var(--portfolio-paper), 0 0 0 3px #45372d57;
+}
+
+.profile[data-profile-variant="pop"] {
+  --portrait-size: 1.79em;
+  --portrait-x: 0.12em;
+  --portrait-y: -1.47em;
+  --portrait-tilt: 7deg;
+  --portrait-ease: cubic-bezier(0.22, 0.72, 0.3, 1.26);
+}
+
+.profile[data-profile-variant="swing"] {
+  --portrait-size: 1.76em;
+  --portrait-x: -1.68em;
+  --portrait-y: -1.14em;
+  --portrait-tilt: -24deg;
+  --portrait-duration: 410ms;
+  --portrait-ease: cubic-bezier(0.2, 0.73, 0.3, 1.15);
+}
+
+.profile[data-profile-variant="swing"] .portrait {
+  transform-origin: 76% 86%;
+}
+
+.profile[data-profile-variant="beside"] {
+  --portrait-size: 1.64em;
+  --portrait-x: -1.55em;
+  --portrait-y: -0.12em;
+  --portrait-tilt: -4deg;
+}
+
+.profile[data-profile-variant][data-profile-motion] .portrait {
+  --portrait-remaining: calc(1 - var(--portrait-shown));
+  transform:
+    translate(
+      calc(-50% + var(--portrait-x) + var(--portrait-remaining) * var(--entrance-x, 0em)),
+      calc(-50% + var(--portrait-y) + var(--portrait-remaining) * var(--entrance-y, 0em))
+    )
+    rotate(calc(var(--portrait-tilt) + var(--portrait-remaining) * var(--entrance-angle, 0deg)))
+    scale(calc(1 - var(--portrait-remaining) * var(--entrance-shrink, 0)));
+}
+
+.profile[data-profile-motion="fade"] {
+  --portrait-fade: 280ms;
+}
+
+.profile[data-profile-motion="rise"] {
+  --entrance-y: 0.5em;
+  --portrait-fade: 230ms;
+  --portrait-duration: 360ms;
+}
+
+.profile[data-profile-motion="zoom"] {
+  --entrance-shrink: 0.12;
+  --portrait-fade: 215ms;
+}
+
+.profile[data-profile-motion="reveal"] {
+  --portrait-fade: 120ms;
+  --portrait-duration: 360ms;
+}
+
+.profile[data-profile-motion="reveal"] .portrait {
+  clip-path: circle(calc(52% * var(--portrait-shown)));
+}
+
+.profile[data-profile-motion="tilt"] {
+  --entrance-x: -0.42em;
+  --entrance-angle: -17deg;
+  --portrait-fade: 230ms;
+  --portrait-duration: 380ms;
+}
+
+.profile[data-profile-preview] {
+  --portrait-shown: 1;
+}
+
+:not([data-headline-selecting]):has(> .sentenceRemainder > [data-projects-open]) > .profile,
+:not([data-headline-selecting]) > .sentenceRemainder:has(> [data-projects-open]) > :not([data-projects-open]) {
+  --headline-opacity-timing: 220ms ease;
+  opacity: 0.16;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .profile::before {
+    position: absolute;
+    inset: 0 -0.2em 0 -0.55em;
+    content: "";
+  }
+
+  .profile:hover:not(:has(+ .sentenceRemainder > [data-projects-open])) {
+    --portrait-shown: 1;
+  }
+
+  :not([data-headline-selecting]) > a.profile:hover + .sentenceRemainder:not(:has(> [data-projects-open])),
+  :not([data-headline-selecting]):has(> .sentenceRemainder > .word:not([data-projects]):hover) > .profile,
+  :not([data-headline-selecting]):has(> .sentenceRemainder > .word:not([data-projects]):hover) > .sentenceRemainder > :not(.word:hover) {
+    --headline-opacity-timing: 220ms ease;
+    opacity: 0.16;
+  }
+}
+
+.word {
+  --rewrite: 560ms;
+  --liquid-in: 500ms;
+  --liquid-out: 220ms;
+  --liquid-duration: var(--liquid-out);
+  --portfolio-underline-flow: 0;
+  position: relative;
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  transition: --portfolio-underline-flow var(--liquid-duration) cubic-bezier(0.24, 0.54, 0.28, 1),
+    opacity var(--word-opacity-timing, var(--headline-opacity-timing, 440ms ease-in-out));
+}
+
+.word:is(a, button) {
+  cursor: pointer;
+}
+
+a.profile,
+.word,
+.word [data-intro-word] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.word:is([data-hovered], [aria-pressed="true"], :focus-visible) {
+  --portfolio-underline-flow: 1;
+  --liquid-duration: var(--liquid-in);
+}
+
+.word:focus-visible {
+  border-radius: 0.12em;
+  outline: 1px solid currentColor;
+  outline-offset: 0.12em;
+}
+
+.original,
+.alternate {
+  mask-position: right center;
+  mask-repeat: no-repeat;
+  mask-size: 230% 100%;
+  transition: mask-position var(--rewrite) cubic-bezier(0.3, 0.1, 0.32, 1);
+}
+
+.original {
+  display: inline-block;
+  mask-image: linear-gradient(94deg, transparent 47%, #000 53%);
+}
+
+.alternate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  mask-image: linear-gradient(94deg, #000 47%, transparent 53%);
+}
+
+.monospace {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.84em;
+  letter-spacing: -0.035em;
+}
+
+.handwriting {
+  font-size: 1.42em;
+}
+
+.word:is([data-hovered], [aria-pressed="true"], :focus-visible) :is(.original, .alternate) {
+  mask-position: left center;
+}
+
+.word[data-letter-morph] {
+  --liquid-in: 350ms;
+  --liquid-out: 230ms;
+}
+
+.word[data-smile] {
+  --liquid-in: 430ms;
+  --liquid-out: 260ms;
+  isolation: isolate;
+}
+
+.word[data-letter-morph] .original {
+  opacity: 0;
+  mask-image: none;
+  transition: none;
+}
+
+[data-headline-selecting] .word[data-letter-morph] .original {
+  opacity: 1;
+}
+
+[data-headline-selecting] :is(.baseline, .smile, .underline, .portrait) {
+  visibility: hidden;
+}
+
+[data-headline-selecting] .profile .profileLetter {
+  opacity: 1;
+  transform: none;
+}
+
+[data-headline-selecting] :is(.profile, .sentenceRemainder, .sentenceRemainder > *) {
+  opacity: 1;
+  transition: none;
+}
+
+.baseline {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: baseline;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.glyphs {
+  position: absolute;
+  inset: -1em auto auto -0.2em;
+  overflow: visible;
+}
+
+.underline {
+  position: absolute;
+  inset: auto 0 -0.16em;
+  height: 0.25em;
+  pointer-events: none;
+}
+
+.stroke,
+.droplet {
+  position: absolute;
+  inset-inline-start: 0;
+  border-radius: 999px;
+}
+
+.stroke {
+  inset-block-start: 0.05em;
+  width: 100%;
+  height: 0.13em;
+  transform: scaleX(var(--portfolio-underline-flow));
+  transform-origin: left center;
+}
+
+.droplet {
+  inset-inline-start: calc((100% - 0.25em) * var(--portfolio-underline-flow));
+  width: 0.25em;
+  height: 0.25em;
+  transform: scale(min(calc(3.6 * var(--portfolio-underline-flow)), calc(1.22 - 0.72 * var(--portfolio-underline-flow))));
+}
+
+.smile {
+  position: absolute;
+  z-index: -1;
+  inset: 50% -0.38em auto auto;
+  width: 2.283em;
+  height: 1.42em;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.smileStroke {
+  --mark-reveal: clamp(0, calc((var(--portfolio-underline-flow) - var(--mark-start)) / var(--mark-duration)), 1);
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--mark-reveal));
+  opacity: min(1, calc(18 * var(--mark-reveal)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile:not([data-profile-variant]) .profileLetter,
+  .portrait,
+  .profile:has(+ .sentenceRemainder),
+  .sentenceRemainder,
+  .sentenceRemainder > :not(.word) {
+    transition: none;
+  }
+
+  .word,
+  .word[data-letter-morph],
+  .word[data-smile] {
+    --rewrite: 0ms;
+    --liquid-in: 0ms;
+    --liquid-out: 0ms;
+    --word-opacity-timing: 0ms;
+  }
+}

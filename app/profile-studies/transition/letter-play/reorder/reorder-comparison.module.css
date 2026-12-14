@@ -1,0 +1,31 @@
+.canvas {
+  position: relative;
+  display: grid;
+  min-height: clamp(17rem, 55svh, 29rem);
+  place-items: center;
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+}
+
+.line {
+  display: flex;
+  gap: 0.34em;
+}
+
+.arrival,
+.prefix {
+  opacity: 0;
+}
+
+.prefix {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+
+.canvas[data-done] .line {
+  visibility: hidden;
+}
+
+.canvas[data-done] .arrival {
+  opacity: 1;
+}

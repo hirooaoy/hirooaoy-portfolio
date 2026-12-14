@@ -1,0 +1,156 @@
+.journey {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  inline-size: min(100%, clamp(18rem, 36vw, 26rem));
+  scroll-margin-block-start: 1rem;
+}
+
+.bookPhoto {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.journey[data-notebook="field-notes"] .bookPhoto {
+  filter: brightness(1.055) contrast(1.04);
+}
+
+.stamps {
+  position: absolute;
+  inset: var(--paper-top, 7%) 5% var(--paper-bottom, 8%);
+  mix-blend-mode: multiply;
+}
+
+.journey[data-notebook="passport"] {
+  --paper-top: 9%;
+  --paper-bottom: 10%;
+}
+
+.journey[data-notebook="linen-journal"] {
+  --paper-top: 8%;
+  --paper-bottom: 17%;
+}
+
+.journey[data-notebook="washi-album"] {
+  --paper-top: 11%;
+  --paper-bottom: 11%;
+}
+
+.stamp {
+  position: absolute;
+  inset: var(--stamp-y) auto auto var(--stamp-x);
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  inline-size: var(--stamp-size, 22%);
+  aspect-ratio: 1;
+  padding: 2px;
+  border: 1.25px solid currentColor;
+  border-inline-end-color: color-mix(in srgb, currentColor 74%, transparent);
+  border-radius: var(--stamp-shape, 23% 24% 21% 22% / 24% 22% 22% 24%);
+  color: var(--stamp-ink, #9b4932);
+  opacity: 0.89;
+  text-align: center;
+  translate: -50% -50%;
+  rotate: var(--stamp-tilt, -4deg);
+}
+
+.stamp[data-stamp="osaka"] {
+  --stamp-x: 21%;
+  --stamp-y: 28%;
+  --stamp-tilt: -9deg;
+}
+
+.stamp[data-stamp="shanghai"] {
+  --stamp-ink: #435b71;
+  --stamp-shape: 48% 52% 9% 8% / 45% 46% 8% 9%;
+  --stamp-x: 27%;
+  --stamp-y: 73%;
+  --stamp-tilt: 6deg;
+}
+
+.stamp[data-stamp="atlanta"] {
+  --stamp-ink: #88612d;
+  --stamp-shape: 13% 15% 26% 29% / 16% 15% 24% 28%;
+  --stamp-x: 66%;
+  --stamp-y: 22%;
+  --stamp-size: 18%;
+  --stamp-tilt: -8deg;
+}
+
+.stamp[data-stamp="san-francisco"] {
+  --stamp-ink: #476445;
+  --stamp-shape: 49% 51% 47% 50% / 51% 49% 50% 48%;
+  --stamp-x: 82%;
+  --stamp-y: 49%;
+  --stamp-size: 20%;
+  --stamp-tilt: 6deg;
+}
+
+.stamp[data-stamp="london"] {
+  --stamp-ink: #805064;
+  --stamp-shape: 17% 12% 16% 11% / 14% 16% 11% 15%;
+  --stamp-x: 67%;
+  --stamp-y: 77%;
+  --stamp-size: 19%;
+  --stamp-tilt: -5deg;
+}
+
+.stamp::before {
+  position: absolute;
+  inset: 1.25px;
+  border: 0.5px solid currentColor;
+  border-radius: inherit;
+  opacity: 0.53;
+  pointer-events: none;
+  content: "";
+}
+
+.stampArtwork {
+  inline-size: 77%;
+  block-size: 43cqi;
+  background-color: currentColor;
+  mask-position: center bottom;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.city {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: clamp(0.35rem, 17cqi, 0.65rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.stamp[data-stamp="atlanta"] .city {
+  order: -1;
+}
+
+.stamp[data-stamp="san-francisco"] .city {
+  font-size: clamp(0.315rem, 11cqi, 0.49rem);
+}
+
+.region {
+  font-size: clamp(0.26rem, 9cqi, 0.41rem);
+  font-weight: 750;
+  letter-spacing: 0.035em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journey {
+    animation: journey-reveal 240ms ease-out both;
+  }
+}
+
+@keyframes journey-reveal {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}

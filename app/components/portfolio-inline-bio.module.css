@@ -1,0 +1,170 @@
+.surface {
+  --inline-bio-stage-height: var(--intro-stage-height, 100dvh);
+  --inline-bio-work-gap: clamp(4rem, 10dvh, 7rem);
+  position: relative;
+  display: grid;
+  align-content: start;
+  align-self: start;
+  justify-self: stretch;
+  min-width: 0;
+  min-height: var(--inline-bio-stage-height);
+  padding-block-start: max(5rem, calc(var(--inline-bio-stage-height) * 0.28));
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+}
+
+.landing {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.landing :is([data-inline-part="body"], [data-inline-part="work-history"]),
+.landing[data-inline-landing="moving"] :is([data-inline-part="name"], [data-inline-part="greeting"], [data-inline-part="punctuation"]) {
+  opacity: 0;
+}
+
+.landing > [data-work-carousel] {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface[data-inline-bio-arrived] :is([data-inline-part="body"], [data-inline-part="work-history"]),
+  .surface[data-inline-bio-handoff] [data-inline-part="punctuation"] {
+    animation: inlineBioBodyFade var(--bio-fade-duration) var(--bio-fade-ease) var(--bio-body-delay) both;
+  }
+
+  .surface[data-inline-bio-arrived] [data-inline-part="work-history"] {
+    animation-delay: var(--bio-history-delay);
+  }
+}
+
+@keyframes inlineBioBodyFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.source {
+  position: absolute;
+  inset-block-start: calc(var(--inline-bio-stage-height) / 2);
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.copy {
+  justify-self: center;
+  max-inline-size: 44ch;
+  margin-inline: clamp(1.25rem, 5vw, 3rem);
+  color: #473f31;
+  font-size: clamp(1.0625rem, 1.65vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.workHistory {
+  margin-block-start: 0.65rem;
+  color: #706d65;
+  font-size: 0.75em;
+  line-height: 1.5;
+}
+
+.surface > [data-work-carousel] {
+  margin-block-start: var(--inline-bio-work-gap);
+}
+
+.part {
+  position: relative;
+}
+
+.slot {
+  position: relative;
+  white-space: nowrap;
+}
+
+.actor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  inline-size: max-content;
+  line-height: normal;
+  transform-origin: 0 0;
+}
+
+.warmth[data-warmth="terracotta"] {
+  color: #ab451f;
+}
+
+.warmth[data-warmth="amber-underline"] {
+  color: #924e1b;
+  text-decoration: underline 1px #c58a45;
+  text-underline-offset: 0.17em;
+}
+
+@property --portfolio-peach-wash {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.warmth[data-warmth="peach-wash"] {
+  --wash-ink: rgb(239 205 176 / var(--portfolio-peach-wash));
+  background: linear-gradient(transparent 55%, var(--wash-ink) 55% 94%, transparent 94%);
+  border-radius: 0.12em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .warmth[data-warmth="peach-wash"]:hover {
+    --portfolio-peach-wash: 1;
+    color: #923d20;
+  }
+
+  .warmth[data-warmth="color-bloom"]:hover {
+    color: #ab451f;
+  }
+}
+
+.warmth[data-warmth="drawn-underline"] {
+  position: relative;
+  color: #a14a24;
+}
+
+.warmth[data-warmth="drawn-underline"]::after {
+  position: absolute;
+  inset: auto 0.04em -0.06em;
+  height: 0.07em;
+  border-radius: 99px;
+  background: #c87944;
+  transform-origin: left;
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .warmth[data-warmth="peach-wash"] {
+    transition: color 220ms ease, --portfolio-peach-wash 220ms ease;
+  }
+
+  .warmth[data-warmth="color-bloom"] {
+    transition: color 650ms ease-in-out;
+  }
+
+  .warmth[data-warmth="color-bloom"]:hover {
+    transition-duration: 460ms;
+    transition-timing-function: ease-out;
+  }
+
+  .warmth[data-warmth="drawn-underline"]::after {
+    animation: warmthUnderline 760ms cubic-bezier(0.3, 0.02, 0.2, 1) 650ms backwards;
+  }
+}
+
+@keyframes warmthUnderline {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}

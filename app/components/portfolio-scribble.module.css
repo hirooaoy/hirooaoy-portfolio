@@ -1,0 +1,74 @@
+.scribble {
+  position: relative;
+}
+
+.scribble[data-page-scratch] {
+  min-height: 100dvh;
+  background: var(--portfolio-paper);
+}
+
+.scribble[data-page-scratch] > .surface > main {
+  animation: none;
+}
+
+.geometry {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.pass {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface {
+    mask-image: var(--scribble-mask, none);
+  }
+
+  .scribble[data-effect="draw"][data-ready="false"] .surface {
+    animation: showUnmasked 0s 800ms both;
+  }
+
+  .pass {
+    animation: scribbleInk var(--pass-duration) linear var(--pass-delay) both;
+  }
+
+  .scribble[data-page-scratch][data-effect="draw"][data-ready="false"] .surface {
+    animation-delay: 1250ms;
+  }
+
+  .pageStroke {
+    animation-timing-function: cubic-bezier(0.5, 0.2, 0.5, 0.8);
+  }
+
+  .homepagePageStroke {
+    stroke-dasharray: 1 1.04;
+    stroke-dashoffset: 1.02;
+    animation-name: homepagePageInk;
+  }
+
+  .homepagePageStroke[data-scratch-reverse] {
+    animation-timing-function: linear(0, 0.27 15%, 1);
+  }
+}
+
+@keyframes scribbleInk {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes homepagePageInk {
+  from { stroke-opacity: 0; }
+  5% { stroke-opacity: 1; }
+  to { stroke-dashoffset: 0; stroke-opacity: 1; }
+}
+
+@keyframes showUnmasked {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

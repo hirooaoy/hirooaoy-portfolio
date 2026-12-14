@@ -1,0 +1,139 @@
+.canvas {
+  --tag-red: #e91823;
+  --tag-paper: #fff;
+  --tag-width: 17.5rem;
+  --tag-radius: 0.85rem;
+  --tag-name-gap: 0.11em;
+  --tag-shadow: none;
+  position: relative;
+  display: grid;
+  min-height: clamp(17rem, 55svh, 29rem);
+  place-items: center;
+  background: var(--portfolio-paper);
+  color: var(--portfolio-ink);
+}
+
+.canvas[data-tag-preview="classic"] {
+  --tag-name-gap: 0.34em;
+}
+
+.canvas[data-tag-preview="rise"] {
+  --tag-red: #e22238;
+  --tag-width: 18rem;
+  --tag-radius: 1rem;
+  --tag-shadow: 0 0.16rem 0.55rem #35281915;
+}
+
+.canvas[data-tag-preview="bands"] {
+  --tag-red: #df241f;
+  --tag-width: 18.2rem;
+  --tag-name-gap: 0.23em;
+}
+
+.canvas[data-tag-preview="tilt"] {
+  --tag-red: #cf2337;
+  --tag-paper: #fffdf8;
+  --tag-radius: 0.65rem;
+  --tag-shadow: 0 0.18rem 0.55rem #38252126;
+}
+
+.canvas[data-tag-preview="press"] {
+  --tag-red: #b82230;
+  --tag-paper: #fffcf3;
+  --tag-width: 15.75rem;
+  --tag-radius: 0.7rem;
+  --tag-name-gap: 0.08em;
+  --tag-shadow: 0 0.08rem 0.36rem #3a261f2b;
+}
+
+.anchor {
+  position: absolute;
+  inset: 50% 0 auto;
+  display: grid;
+  justify-items: center;
+  transform: translateY(-62%);
+}
+
+.sticker {
+  display: grid;
+  width: min(var(--tag-width), calc(100% - 3rem));
+  aspect-ratio: 1.5;
+  container-type: inline-size;
+  grid-template: 33% 58% 9% / minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--tag-radius);
+  box-shadow: var(--tag-shadow);
+  opacity: 0;
+  transform-origin: 50% 62%;
+}
+
+.headerBand,
+.print {
+  grid-area: 1 / 1;
+}
+
+.field,
+.name {
+  grid-area: 2 / 1;
+}
+
+.footerBand {
+  grid-area: 3 / 1;
+}
+
+.headerBand,
+.footerBand {
+  background: var(--tag-red);
+}
+
+.field {
+  background: var(--tag-paper);
+}
+
+.print {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.15cqw;
+  color: #fff;
+  line-height: 1;
+}
+
+.print strong {
+  font-size: 10.1cqw;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.print span {
+  font-size: 7.6cqw;
+}
+
+.name,
+.letters {
+  display: flex;
+}
+
+.name {
+  place-self: center;
+  gap: var(--tag-name-gap);
+  opacity: 0;
+}
+
+.letters {
+  position: relative;
+  z-index: 1;
+  gap: 0.34em;
+}
+
+.canvas[data-tag-preview="bands"] :is(.headerBand, .field, .footerBand, .print) {
+  opacity: 0;
+}
+
+.canvas[data-done] :is(.sticker, .name, .headerBand, .field, .footerBand, .print) {
+  opacity: 1;
+}
+
+.canvas[data-done] .letters {
+  visibility: hidden;
+}

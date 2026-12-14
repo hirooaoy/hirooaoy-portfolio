@@ -1,0 +1,56 @@
+.controls,
+.versions,
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.navigation {
+  column-gap: 1rem;
+}
+
+.controls {
+  justify-content: space-between;
+  align-items: center;
+  margin-block-end: 0.75rem;
+}
+
+.versions button[aria-pressed="true"] {
+  border-color: #25211e;
+  background: #25211e;
+  color: #fff;
+}
+
+.reset {
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.reset:focus-visible {
+  outline: 2px solid #5a5043;
+  outline-offset: 2px;
+}
+
+.stage {
+  overflow: clip;
+  border: 1px solid #e0d9cc;
+  border-radius: 0.65rem;
+}
+
+.previewFrame {
+  display: block;
+  width: 100%;
+  height: max(26rem, 70dvh);
+  border: 0;
+  background: var(--portfolio-paper);
+}
+
+.description {
+  margin-block-start: 0.65rem;
+  color: #514b42;
+  font-size: 0.9375rem;
+}

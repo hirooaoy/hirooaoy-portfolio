@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import GlitchTitle from "../components/glitch-title";
+import { PortfolioReturnLink } from "../components/portfolio-return-transition";
 
 export default function GoodnightJournal() {
   const scrollToTop = () => {
@@ -13,9 +13,9 @@ export default function GoodnightJournal() {
     <div className="min-h-screen bg-black text-white">
       <div className="max-w-[1200px] mx-auto px-8 md:px-16 py-16">
         {/* Back Button */}
-        <Link href="/" scroll={false} className="inline-block mb-16 hover:opacity-70 transition-opacity">
+        <PortfolioReturnLink href="/" scroll={false} className="inline-block mb-16 hover:opacity-70 transition-opacity">
           ← Back
-        </Link>
+        </PortfolioReturnLink>
 
         {/* Project Content */}
         <GlitchTitle text="Goodnight Journal" className="text-4xl font-normal mb-16" />

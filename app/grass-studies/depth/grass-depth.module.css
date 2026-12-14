@@ -1,0 +1,44 @@
+.comparison {
+  gap: clamp(1.4rem, 4svh, 2.75rem);
+}
+
+.depths {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  inline-size: min(100%, 63rem);
+}
+
+.depth > figure {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+}
+
+.depth figcaption {
+  color: #514b3e;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 38rem) {
+  .depths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+
+  .depth:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    inline-size: calc((100% - 1rem) / 2);
+  }
+
+  .depth > figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .depth > figure > :first-child {
+    inline-size: 100%;
+  }
+}

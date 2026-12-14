@@ -1,0 +1,100 @@
+.gallery {
+  min-height: 100dvh;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: #f8f3e3;
+  color: #292117;
+}
+
+.gallery h1 {
+  width: min(100%, 90rem);
+  margin: 0 auto 1.25rem;
+  font: 400 clamp(2.25rem, 4vw, 3.25rem)/1 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.drawings {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2rem 0.85rem;
+  width: min(100%, 90rem);
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.thumbnail {
+  display: grid;
+  gap: 0.42rem;
+  width: 100%;
+  text-align: start;
+  cursor: zoom-in;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.thumbnail span {
+  padding-inline: 0.12rem;
+  font-size: 0.84rem;
+}
+
+.thumbnail:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.gallery button:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.lightbox {
+  width: min(96vw, 650px, calc(100dvh - 7rem));
+  max-width: none;
+  max-height: calc(100dvh - 1rem);
+  margin: auto;
+  padding: 0.65rem;
+  background: #f8f3e3;
+  color: #292117;
+}
+
+.lightbox::backdrop {
+  background: #241a10b7;
+}
+
+.lightbox :is(header, footer) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.38rem 0.15rem;
+}
+
+.lightbox h2 {
+  font: 400 1.1rem/1.25 Georgia, serif;
+}
+
+.lightbox button {
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.lightbox img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1120px) {
+  .drawings { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 850px) {
+  .drawings { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .drawings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

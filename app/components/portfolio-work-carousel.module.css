@@ -1,0 +1,87 @@
+.work {
+  --work-inset: max(clamp(1rem, 4vw, 3rem), calc((100% - 86rem) / 2));
+  --card-width: clamp(15rem, 80vw, 25rem);
+  --work-padding-top: clamp(2rem, 5vh, 3rem);
+  --work-track-padding-top: 0.25rem;
+  min-width: 0;
+  padding-block: var(--work-padding-top) var(--work-padding-bottom, 1.65rem);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-width);
+  gap: clamp(0.75rem, 2vw, 1.4rem);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding-block: var(--work-track-padding-top) var(--work-track-padding-bottom, 0.4rem);
+  padding-inline: var(--work-inset);
+  scroll-padding-inline: var(--work-inset);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.project {
+  display: block;
+  border-radius: 0.65rem;
+}
+
+.artwork {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.65;
+  overflow: hidden;
+  border: 1px solid #241d101a;
+  border-radius: inherit;
+  background: #eae2ce;
+}
+
+.artwork img {
+  object-fit: cover;
+}
+
+.work :is(a, .track):focus-visible {
+  outline: 1px solid #4b4030;
+  outline-offset: 3px;
+}
+
+.track:focus-visible {
+  outline-offset: -1px;
+}
+
+@media (min-width: 720px) {
+  .work {
+    --card-width: clamp(17rem, 30vw, 26rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work {
+    animation: workEntrance var(--work-reveal-duration, 780ms) var(--work-reveal-ease, cubic-bezier(0.2, 0.64, 0.24, 1)) var(--work-reveal-delay, 0ms) both;
+  }
+
+  .artwork img {
+    transition: transform 400ms cubic-bezier(0.2, 0.64, 0.24, 1);
+  }
+
+  @media (hover: hover) {
+    .project:hover img {
+      transform: scale(1.025);
+    }
+  }
+}
+
+@keyframes workEntrance {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}

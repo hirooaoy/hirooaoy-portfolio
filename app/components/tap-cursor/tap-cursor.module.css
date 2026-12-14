@@ -1,0 +1,658 @@
+.glyph,
+.cursor,
+.followGlyph {
+  --size: 18px;
+  --fill: rgb(24 23 21 / 40%);
+  --edge: #fffdf5;
+  --outline: rgb(20 19 17 / 75%);
+  --corner: 50%;
+}
+
+[data-variant="ink-dot"].glyph,
+[data-variant="ink-dot"].cursor {
+  --size: 10px;
+  --fill: #221e18;
+}
+
+[data-variant="reticle"].glyph,
+[data-variant="reticle"].cursor {
+  --size: 23px;
+  --fill: transparent;
+  --edge: #29241a;
+  --outline: #fffdf5;
+}
+
+[data-variant="soft-square"].glyph,
+[data-variant="soft-square"].cursor {
+  --size: 17px;
+  --fill: #f9edc5;
+  --edge: #35291a;
+  --outline: rgb(255 253 245 / 80%);
+  --corner: 5px;
+}
+
+[data-variant="crosshair"].glyph,
+[data-variant="crosshair"].cursor {
+  --size: 21px;
+}
+
+.glyph:is([data-variant="ink-loop"], [data-variant="orbit"], [data-variant="aperture"], [data-variant="echo"], [data-variant="margin-note"]) {
+  --fill: transparent;
+  --edge: #2b241b;
+  --outline: #faf5e5;
+}
+
+[data-variant="ink-loop"].glyph,
+[data-variant="ink-loop"].cursor {
+  --size: 23px;
+  --corner: 48% 52% 49% 51%;
+  --press-scale: 0.82;
+}
+
+[data-variant="orbit"].glyph,
+[data-variant="orbit"].cursor {
+  --size: 19px;
+  --press-scale: 0.9;
+}
+
+[data-variant="aperture"].glyph,
+[data-variant="aperture"].cursor {
+  --size: 26px;
+}
+
+[data-variant="echo"].glyph,
+[data-variant="echo"].cursor {
+  --size: 25px;
+  --press-scale: 0.92;
+}
+
+[data-variant="margin-note"].glyph,
+[data-variant="margin-note"].cursor {
+  --size: 17px;
+  --press-scale: 0.83;
+}
+
+.glyph {
+  position: relative;
+  display: inline-grid;
+  width: var(--size);
+  height: var(--size);
+  place-items: center;
+  transition: scale 135ms ease-out, rotate 210ms ease-out;
+}
+
+.glyph::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--corner);
+  background: var(--fill);
+  box-shadow: 0 0 0 1px var(--outline);
+  content: "";
+}
+
+.glyph[data-variant="reticle"]::after {
+  width: 5px;
+  height: 5px;
+  border: 1px solid #fffdf5;
+  border-radius: 50%;
+  background: #29241a;
+  content: "";
+}
+
+.glyph[data-variant="crosshair"]::before,
+.glyph[data-variant="crosshair"]::after {
+  position: absolute;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  content: "";
+}
+
+.glyph[data-variant="crosshair"]::before {
+  background: #fffdf5;
+  clip-path: polygon(42% 0, 58% 0, 58% 42%, 100% 42%, 100% 58%, 58% 58%, 58% 100%, 42% 100%, 42% 58%, 0 58%, 0 42%, 42% 42%);
+}
+
+.glyph[data-variant="crosshair"]::after {
+  inset: 1px;
+  background: #221e18;
+  clip-path: polygon(47% 0, 53% 0, 53% 47%, 100% 47%, 100% 53%, 53% 53%, 53% 100%, 47% 100%, 47% 53%, 0 53%, 0 47%, 47% 47%);
+}
+
+.glyph[data-variant="ink-loop"] {
+  height: 19px;
+  rotate: -27deg;
+}
+
+.glyph[data-variant="ink-loop"]::before {
+  border-width: 1px 2.4px 1.6px 0.8px;
+  box-shadow: 0 0 0 0.8px var(--outline);
+}
+
+.cursor[data-over-link] .glyph[data-variant="ink-loop"] {
+  scale: 1.18;
+  rotate: -12deg;
+}
+
+.glyph[data-variant="orbit"]::after {
+  position: absolute;
+  top: -8px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border: 1px solid #8f532c;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.8px var(--outline);
+  rotate: 40deg;
+  transform-origin: center calc(var(--size) / 2 + 8px);
+  transition: rotate 470ms cubic-bezier(0.23, 0.65, 0.3, 1);
+  content: "";
+}
+
+.cursor[data-over-link] .glyph[data-variant="orbit"]::after {
+  rotate: 310deg;
+}
+
+.glyph[data-variant="aperture"]::before,
+.glyph[data-variant="aperture"]::after {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -33deg, var(--arc-ink) 0deg 66deg, transparent 67deg 90deg);
+  box-shadow: none;
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--stroke) - 0.5px), #000 calc(100% - var(--stroke)));
+  content: "";
+}
+
+.glyph[data-variant="aperture"]::before {
+  --arc-ink: #faf5e5;
+  --stroke: 2.5px;
+}
+
+.glyph[data-variant="aperture"]::after {
+  --arc-ink: #2b241b;
+  --stroke: 1px;
+  inset: 0.7px;
+}
+
+.cursor[data-over-link] .glyph[data-variant="aperture"] {
+  rotate: 22deg;
+}
+
+.cursor[data-pressed] .glyph[data-variant="aperture"] {
+  rotate: 45deg;
+}
+
+.glyph[data-variant="echo"]::after {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.75px var(--outline);
+  opacity: 0.58;
+  transition: scale 210ms ease-out;
+  content: "";
+}
+
+.cursor[data-over-link] .glyph[data-variant="echo"]::after {
+  scale: 0.78;
+}
+
+.glyph[data-variant="margin-note"]::before,
+.glyph[data-variant="margin-note"]::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--outline);
+  border-right-color: transparent;
+  border-radius: 50%;
+  box-shadow: none;
+  rotate: -18deg;
+  transition: rotate 190ms ease-out;
+  content: "";
+}
+
+.glyph[data-variant="margin-note"]::after {
+  inset: 0.6px;
+  border: 1px solid var(--edge);
+  border-right-color: transparent;
+}
+
+.cursor[data-over-link] .glyph[data-variant="margin-note"]::before,
+.cursor[data-over-link] .glyph[data-variant="margin-note"]::after {
+  rotate: 0deg;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 100;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.pointer,
+.impact {
+  position: absolute;
+  inset: 0;
+}
+
+.cursor .glyph,
+.cursor .followGlyph,
+.ripple {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.followGlyph {
+  --follow-size: 21px;
+  --center-size: 7px;
+  --ring-color: rgb(50 42 31 / 44%);
+  --ring-highlight: rgb(255 252 241 / 88%);
+  display: block;
+  position: relative;
+  width: var(--follow-size);
+  height: var(--follow-size);
+}
+
+.followGlyph[data-motion-sample="soft-fine"] {
+  --follow-size: 17px;
+  --center-size: 5px;
+  --center-fill: rgb(108 101 88 / 49%);
+  --ring-color: rgb(50 42 31 / 34%);
+}
+
+.followGlyph[data-motion-sample="soft-honey"] {
+  --follow-size: 21px;
+  --center-size: 8px;
+  --center-fill: rgb(183 110 38 / 51%);
+  --ring-color: rgb(137 83 35 / 49%);
+  --ring-highlight: rgb(255 236 197 / 89%);
+}
+
+.followGlyph[data-motion-sample="soft-slate"],
+.cursor[data-variant="soft-slate"],
+.hoverSample {
+  --slate-ring-size: 30px;
+}
+
+.followGlyph[data-motion-sample="soft-slate"] {
+  --follow-size: var(--slate-ring-size);
+  --center-size: 9px;
+  --center-fill: rgb(61 94 123 / 47%);
+  --ring-color: rgb(63 90 110 / 49%);
+  --ring-highlight: rgb(224 241 249 / 88%);
+}
+
+:is([data-dark-surface] .followGlyph, .followGlyph[data-dark-surface])[data-motion-sample="soft-slate"] {
+  --center-fill: rgb(173 201 223 / 50%);
+}
+
+.followGlyph[data-motion-sample="soft-feather"] {
+  --follow-size: 25px;
+  --center-size: 9px;
+  --center-fill: radial-gradient(circle, rgb(115 106 92 / 59%) 28%, rgb(115 106 92 / 14%) 75%);
+  --ring-color: rgb(59 47 35 / 32%);
+  --ring-highlight: rgb(255 251 241 / 66%);
+}
+
+.followGlyph[data-motion-sample="soft-glass"] {
+  --follow-size: 22px;
+  --center-size: 8px;
+  --center-fill: linear-gradient(145deg, rgb(136 129 113 / 35%), rgb(102 94 79 / 62%));
+}
+
+.followRing,
+.followCenter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+}
+
+.followRing {
+  width: var(--follow-size);
+  height: var(--follow-size);
+  border: 1px solid var(--ring-color);
+  box-shadow: 0 0 0 0.85px var(--ring-highlight);
+  scale: var(--hover-ring-scale, 1);
+  transform: translate3d(var(--ring-offset-x, 0px), var(--ring-offset-y, 0px), 0);
+  transition: scale 150ms ease-out, border-color 150ms ease-out;
+}
+
+.followCenter {
+  width: var(--center-size);
+  height: var(--center-size);
+  background: var(--center-fill, var(--fill));
+  transition: background-color 150ms ease-out;
+}
+
+@supports (backdrop-filter: invert(1) brightness(1)) or (-webkit-backdrop-filter: invert(1) brightness(1)) {
+  .cursor .followGlyph[data-motion-sample="soft-slate"] .followCenter {
+    background-color: rgb(61 94 123 / 15%);
+    -webkit-backdrop-filter: invert(0.4) brightness(1.16);
+    backdrop-filter: invert(0.4) brightness(1.16);
+  }
+}
+
+.followGlyph[data-motion-sample="soft-fine"] .followRing {
+  border: 0;
+  box-shadow: 0 0 0 0.6px var(--ring-color), 0 0 0 1.25px var(--ring-highlight);
+}
+
+.followGlyph[data-motion-sample="soft-feather"] .followRing {
+  box-shadow: 0 0 2px 1px var(--ring-highlight), 0 0 3px var(--ring-color);
+}
+
+.followGlyph[data-motion-sample="soft-glass"] .followRing {
+  border: 0;
+  background: linear-gradient(148deg, #fffdf5 5%, rgb(74 66 51 / 34%) 40%, rgb(74 66 51 / 57%) 71%, #fffdf5 99%);
+  box-shadow: none;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 1.2px));
+}
+
+.followGlyph[data-shape="reticle"] {
+  --follow-size: 24px;
+}
+
+.followGlyph[data-shape="reticle"] .followRing {
+  border-color: rgb(37 31 23 / 84%);
+}
+
+.followGlyph[data-shape="reticle"] .followCenter {
+  width: 3px;
+  height: 3px;
+  border: 1px solid #272018;
+  background: #272018;
+  box-shadow: 0 0 0 0.85px #fffcef;
+}
+
+[data-hover-cue="tighten"][data-over-control] .followRing {
+  --hover-ring-scale: 0.7;
+  border-color: rgb(48 77 104 / 76%);
+}
+
+[data-hover-cue="bloom"][data-over-control] .followRing {
+  --hover-ring-scale: 1.35;
+  border-color: rgb(48 77 104 / 58%);
+}
+
+[data-hover-cue="ticks"][data-over-control] .followRing::after {
+  --tick: #52728a;
+  position: absolute;
+  inset: -6px;
+  background:
+    linear-gradient(var(--tick), var(--tick)) center top / 1px 4px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) right center / 4px 1px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) center bottom / 1px 4px no-repeat,
+    linear-gradient(var(--tick), var(--tick)) left center / 4px 1px no-repeat;
+  filter: drop-shadow(0 0 0.5px #eef6fc);
+  content: "";
+}
+
+.cursor[data-hover-cue="hand"][data-over-control] .followGlyph {
+  visibility: hidden;
+}
+
+[data-over-control]:is(
+  [data-hover-cue="single-ripple"],
+  [data-hover-cue="slow-ripple"],
+  [data-hover-cue="double-ripple"],
+  [data-hover-cue="breathing-ring"],
+  [data-hover-cue="blinking-dot"],
+  [data-hover-cue^="ripple-"]
+) .followGlyph {
+  --ring-color: rgb(47 88 119 / 75%);
+  --hover-wave: #456f8e;
+}
+
+[data-hover-cue="ripple-from-ring"][data-over-control] .followRing {
+  --hover-ring-scale: 0.82;
+  --hover-wave-scale: 2.25;
+  --hover-wave-opacity: 0.42;
+  --wave-delay: 320ms;
+}
+
+:is([data-dark] .cursor, .cursor[data-dark-surface])[data-over-control] .followGlyph[data-motion-sample="soft-slate"] {
+  --ring-color: rgb(177 212 237 / 72%);
+  --hover-wave: #b1d4ed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.cursor[data-visible], button:is(:hover, :focus-visible) .hoverSample)[data-over-control]:is(
+    [data-hover-cue="single-ripple"],
+    [data-hover-cue="slow-ripple"],
+    [data-hover-cue="double-ripple"],
+    [data-hover-cue^="ripple-"]
+  ) .followRing::before,
+  :is(.cursor[data-visible], button:is(:hover, :focus-visible) .hoverSample)[data-over-control][data-hover-cue="double-ripple"] .followRing::after {
+    position: absolute;
+    inset: -1px;
+    border: 1.25px solid var(--hover-wave);
+    border-radius: inherit;
+    opacity: 0;
+    content: "";
+    animation-duration: var(--wave-period, 1400ms);
+    animation-timing-function: ease-out;
+    animation-delay: var(--wave-delay, 0ms);
+    animation-iteration-count: var(--wave-count, 1);
+  }
+
+  :where([data-over-control]) .followRing::before,
+  :where([data-over-control][data-hover-cue="double-ripple"]) .followRing::after {
+    animation-name: hoverWave;
+  }
+
+  :is(.cursor, .hoverSample):is([data-hover-cue="slow-ripple"], [data-hover-cue^="ripple-"]) {
+    --wave-period: 2200ms;
+    --wave-count: infinite;
+  }
+
+  [data-over-control][data-hover-cue^="ripple-"] .followRing::before {
+    animation-name: hoverWaveFromRing;
+  }
+
+  [data-over-control][data-hover-cue="ripple-fade-in"] .followRing::before {
+    animation-name: hoverWaveFadeIn;
+  }
+
+  :is(.cursor, .hoverSample)[data-hover-cue="ripple-first-pause"] {
+    --wave-delay: 300ms;
+  }
+
+  [data-over-control][data-hover-cue="ripple-soft-edge"] .followRing::before {
+    animation-name: hoverWaveSoftEdge;
+  }
+
+  [data-over-control][data-hover-cue="ripple-ring-first"] .followRing::before {
+    animation-name: hoverWaveRingFirst;
+  }
+
+  :is(.cursor[data-visible], button:is(:hover, :focus-visible) .hoverSample)[data-over-control][data-hover-cue="ripple-ring-first"] .followRing {
+    animation: hoverWaveRingLead var(--wave-period) ease-in-out infinite;
+  }
+
+  :is(.cursor, .hoverSample)[data-hover-cue="double-ripple"] {
+    --wave-period: 2800ms;
+    --wave-count: infinite;
+  }
+
+  [data-hover-cue="double-ripple"][data-over-control] .followRing::after {
+    --wave-delay: 450ms;
+  }
+
+  :is(.cursor[data-visible]:not([data-pressed]), button:is(:hover, :focus-visible) .hoverSample)[data-hover-cue="breathing-ring"][data-over-control] .followRing {
+    animation: hoverBreathe 2400ms ease-in-out infinite;
+  }
+
+  :is(.cursor[data-visible], button:is(:hover, :focus-visible) .hoverSample)[data-hover-cue="blinking-dot"][data-over-control] .followCenter::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--hover-wave);
+    content: "";
+    animation: hoverBlink 2400ms ease-in-out infinite;
+  }
+}
+
+@keyframes hoverWave {
+  0% { opacity: 0.88; scale: 0.84; }
+  76%, 100% { opacity: 0; scale: var(--hover-wave-scale, 1.68); }
+}
+
+@keyframes hoverWaveFromRing {
+  0% { opacity: 0; scale: 1; }
+  12% { opacity: var(--hover-wave-opacity, 0.76); }
+  76%, 100% { opacity: 0; scale: var(--hover-wave-scale, 1.68); }
+}
+
+@keyframes hoverWaveFadeIn {
+  0% { opacity: 0; scale: 1.13; }
+  25% { opacity: 0.64; }
+  80%, 100% { opacity: 0; scale: var(--hover-wave-scale, 1.68); }
+}
+
+@keyframes hoverWaveSoftEdge {
+  0% { opacity: 0; scale: 1; filter: blur(2px); }
+  26% { opacity: 0.68; filter: blur(0.35px); }
+  82%, 100% { opacity: 0; scale: var(--hover-wave-scale, 1.68); filter: blur(0); }
+}
+
+@keyframes hoverWaveRingFirst {
+  0%, 13% { opacity: 0; scale: 1; }
+  26% { opacity: 0.79; }
+  84%, 100% { opacity: 0; scale: var(--hover-wave-scale, 1.68); }
+}
+
+@keyframes hoverWaveRingLead {
+  0%, 34%, 100% { box-shadow: 0 0 0 0.85px var(--ring-highlight); }
+  12% { box-shadow: 0 0 0 0.85px var(--ring-highlight), inset 0 0 0 1px var(--hover-wave); }
+}
+
+@keyframes hoverBreathe {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.4; }
+}
+
+@keyframes hoverBlink {
+  0%, 23%, 54%, 100% { opacity: 0; }
+  12%, 37% { opacity: 0.78; }
+}
+
+.hoverSample {
+  position: relative;
+  display: grid;
+  width: var(--slate-ring-size);
+  height: var(--slate-ring-size);
+  place-items: center;
+}
+
+.handSample {
+  color: #334454;
+  font: 24px/1 "Apple Symbols", "Segoe UI Symbol", sans-serif;
+}
+
+.cursor[data-pressed] .followRing {
+  scale: calc(var(--hover-ring-scale, 1) * 0.84);
+  transition-duration: 65ms;
+}
+
+.cursor[data-pressed][data-visible] .glyph {
+  scale: var(--press-scale, 0.72);
+  transition-duration: 65ms;
+}
+
+.cursor[data-variant="ink-dot"] {
+  --press-scale: 1.25;
+}
+
+.cursor[data-variant="ink-loop"] .ripple {
+  height: calc(var(--size) + 3px);
+  rotate: -25deg;
+}
+
+.ripple {
+  width: calc(var(--size) + 9px);
+  aspect-ratio: 1;
+  border: 1px solid #fffdf5;
+  border-radius: var(--corner);
+  box-shadow: 0 0 0 1px rgb(24 23 21 / 55%);
+  opacity: 0;
+}
+
+.cursor[data-variant="soft-slate"] .ripple {
+  width: calc(var(--slate-ring-size) + 4px);
+}
+
+.cue {
+  position: absolute;
+  top: var(--cue-offset, -15px);
+  left: var(--cue-horizontal-offset, 0px);
+  translate: -50% var(--cue-hidden-y, calc(-100% + 3px));
+  color: #292319;
+  opacity: 0;
+  font: 600 10px/1 var(--font-geist-mono), monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: 1.8px #faf5e5;
+  paint-order: stroke fill;
+  transition: opacity 140ms ease-out, translate 180ms ease-out;
+}
+
+.cursor[data-over-link] .cue,
+[data-hover-cue="click-label"][data-over-control] .cue {
+  translate: -50% var(--cue-shown-y, -100%);
+  opacity: 1;
+}
+
+.cursor[data-cue-below] {
+  --cue-hidden-y: -3px;
+  --cue-shown-y: 0px;
+}
+
+.hoverSample .cue {
+  top: -4px;
+  left: 50%;
+  font-size: 8px;
+}
+
+@media (any-pointer: fine) and (any-hover: hover) and (forced-colors: none) {
+  .cursor[data-visible] {
+    visibility: visible;
+  }
+
+  [data-cursor-preview]:has(> .cursor[data-visible]),
+  [data-cursor-preview]:has(> .cursor[data-visible]) *,
+  :global(body):has(> .cursor[data-cursor-scope="portfolio"][data-visible]):not(:has([data-cursor-studies], dialog[open])),
+  :global(body):has(> .cursor[data-cursor-scope="portfolio"][data-visible]):not(:has([data-cursor-studies], dialog[open])) * {
+    cursor: var(--tap-system-cursor, none) !important;
+  }
+
+  :global(body):has([data-cursor-studies], dialog[open]) > .cursor[data-cursor-scope="portfolio"] {
+    visibility: hidden;
+  }
+
+  :is(:global(body), [data-cursor-preview]):has(> .cursor[data-hover-cue="hand"][data-visible][data-over-control]) {
+    --tap-system-cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph,
+  .glyph::before,
+  .glyph::after,
+  .cue,
+  .followRing,
+  .followCenter {
+    transition: none;
+  }
+
+  .ripple {
+    display: none;
+  }
+}

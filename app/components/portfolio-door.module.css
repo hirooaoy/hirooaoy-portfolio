@@ -1,0 +1,122 @@
+.logicPage {
+  min-height: 100dvh;
+  padding: 0 1.25rem 2.5rem;
+  background: #f8f3e3;
+  color: #2a2217;
+}
+
+.logicNav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 47rem;
+  margin-inline: auto;
+  padding-block: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.logicNav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.logicNav a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.logicHeader {
+  padding-block: clamp(0.8rem, 5vh, 2.5rem) clamp(1rem, 4vh, 2rem);
+  text-align: center;
+}
+
+.logicHeader h1 {
+  color: #231b13;
+  font: 400 clamp(2.8rem, 7vw, 5.5rem)/1 Georgia, serif;
+  letter-spacing: -0.065em;
+}
+
+.logicProjects {
+  width: min(100%, 47rem);
+  margin-inline: auto;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 4;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.overlay[data-committed="true"] {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.destination,
+.doorDrawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.destination {
+  overflow: hidden;
+  opacity: 0;
+  background: #f8f3e3;
+}
+
+.inside {
+  transform-origin: center top;
+}
+
+.doorDrawing {
+  display: block;
+  pointer-events: none;
+}
+
+.geometry {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.study {
+  position: absolute;
+  inset: 1.1rem 1rem auto;
+  max-width: 26rem;
+  margin-inline: auto;
+  color: #534a3c;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  transition: opacity 130ms ease;
+}
+
+[data-opening="true"] .study {
+  opacity: 0;
+}
+
+.study label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.study label + label {
+  margin-inline-start: 1rem;
+}
+
+.study select {
+  padding: 0.26rem 0.24rem;
+  border-bottom: 1px solid #9e8e6c;
+  color: #221b13;
+  cursor: pointer;
+}
+
+.study p {
+  margin-top: 0.38rem;
+}

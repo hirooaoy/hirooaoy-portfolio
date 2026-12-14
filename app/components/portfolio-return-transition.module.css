@@ -1,0 +1,3 @@
+.backdrop:has(> [data-portfolio-fading]) {
+  background-color: var(--portfolio-paper);
+}
